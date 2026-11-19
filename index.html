@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Long Red Dog</title>
+  <meta name="description" content="A fun guide to smooth-haired red dachshunds: history, colors, care, famous doxies and a quiz.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- One dachshund drawing, reused everywhere via JS.
+       Rear + stretchy middle + front, so the dog can get longer. -->
+  <template id="doxie-template">
+    <div class="doxie" role="img" aria-label="A cartoon smooth-haired red dachshund">
+      <svg class="doxie-rear" viewBox="0 0 90 140" aria-hidden="true">
+        <path class="tail" d="M74 60 Q 34 54 12 26" fill="none" stroke="var(--dog)" stroke-width="9" stroke-linecap="round"/>
+        <path d="M62 92 h14 v36 a4 4 0 0 1 -4 4 h-14 a3 3 0 0 1 -1 -5 l5 -3 z" fill="var(--dog-shade)"/>
+        <path d="M90 50 L62 50 Q38 52 38 76 Q38 100 62 100 L90 100 Z" fill="var(--dog)"/>
+        <path d="M44 88 h15 v40 a4 4 0 0 1 -4 4 h-15 a3 3 0 0 1 -1 -5 l5 -3 z" fill="var(--dog)"/>
+      </svg>
+      <div class="doxie-middle" aria-hidden="true"><span></span></div>
+      <svg class="doxie-front" viewBox="0 0 150 140" aria-hidden="true">
+        <path d="M18 92 h13 v34 a4 4 0 0 0 4 4 h5 a3 3 0 0 1 0 6 h-18 a4 4 0 0 1 -4 -4 z" fill="var(--dog-shade)"/>
+        <path d="M0 50 L28 50 Q50 52 56 72 L58 88 Q56 102 38 102 L0 100 Z" fill="var(--dog)"/>
+        <path d="M26 54 Q38 30 64 20 L82 30 Q62 48 56 74 Z" fill="var(--dog)"/>
+        <path d="M38 92 h14 v34 a4 4 0 0 0 4 4 h5 a3 3 0 0 1 0 6 h-19 a4 4 0 0 1 -4 -4 z" fill="var(--dog)"/>
+        <ellipse cx="84" cy="28" rx="22" ry="17" fill="var(--dog)"/>
+        <path d="M88 15 Q112 17 136 31 Q143 36 136 41 Q114 47 90 44 Z" fill="var(--dog)"/>
+        <circle cx="137" cy="35" r="5" fill="var(--nose)"/>
+        <path d="M110 42 Q119 45 127 42" fill="none" stroke="var(--dog-ink)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="96" cy="24" r="3.4" fill="var(--nose)"/>
+        <circle cx="97.2" cy="22.8" r="1.1" fill="#fff"/>
+        <path class="ear" d="M74 16 Q60 20 62 44 Q66 58 77 51 Q83 36 81 21 Z" fill="var(--dog-shade)"/>
+      </svg>
+    </div>
+  </template>
+
+  <header class="hero">
+    <div class="hero-inner">
+    <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#reds">Reds</a>
+      <a href="#care">Care</a>
+      <a href="#meter">Doxie-meter</a>
+      <a href="#famous">Famous</a>
+      <a href="#quiz">Quiz</a>
+    </nav>
+    <p class="eyebrow">A fan site for</p>
+    <h1>Smooth-haired<br><span>red dachshunds</span></h1>
+    <p class="lede">Half a dog high, a dog and a half long. Scroll down and watch.</p>
+    <div class="hero-dog" data-doxie data-stretch="scroll"></div>
+    <button class="bark-btn" type="button" data-bark>Say hi</button>
+    <p class="speech" aria-live="polite" data-speech></p>
+    </div>
+  </header>
+
+  <main>
+
+    <section id="about" class="section">
+      <h2>Badger dogs with big opinions</h2>
+      <div class="grid three">
+        <article class="card">
+          <h3>🏰 Made in Germany</h3>
+          <p><em>Dachs</em> means badger and <em>Hund</em> means dog. Dachshunds were bred in Germany, going back centuries, to follow badgers and other burrowing animals underground.</p>
+        </article>
+        <article class="card">
+          <h3>📏 Built for tunnels</h3>
+          <p>Short legs, a long body, a deep chest for big lungs, and paddle-shaped front paws for digging. That loud bark? Useful for being heard from inside a burrow.</p>
+        </article>
+        <article class="card">
+          <h3>✨ The smooth coat</h3>
+          <p>Dachshunds come in three coats: smooth, wirehaired and longhaired. The smooth coat is short, shiny and close-lying, and is generally considered the original.</p>
+        </article>
+      </div>
+      <div class="sizes">
+        <div><strong>Standard</strong><span>about 16–32 lb</span></div>
+        <div><strong>Miniature</strong><span>11 lb and under</span></div>
+        <div><strong>Lifespan</strong><span>typically 12–16 years</span></div>
+      </div>
+    </section>
+
+    <section id="reds" class="section">
+      <h2>Fifty shades of red (well, a few)</h2>
+      <p class="intro">Red is one of the most popular dachshund colors. Reds typically have a black nose and black nails.</p>
+      <div class="grid three">
+        <article class="swatch">
+          <div class="chip" style="--chip: #b4532a"></div>
+          <h3>Clear red</h3>
+          <p>One solid, even red from nose to tail, from deep mahogany to bright copper.</p>
+        </article>
+        <article class="swatch">
+          <div class="chip shaded" style="--chip: #a5512c"></div>
+          <h3>Shaded red</h3>
+          <p>Red with dark-tipped hairs mixed in, often along the back, ears and tail. Many reds darken or lighten as they grow up.</p>
+        </article>
+        <article class="swatch">
+          <div class="chip" style="--chip: #e2b07a"></div>
+          <h3>Cream (a cousin)</h3>
+          <p>Not red, but the paler relative. Creams range from pale gold to soft wheat.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="care" class="section">
+      <h2>Keeping a long dog happy</h2>
+      <div class="grid two">
+        <article class="card">
+          <h3>🦴 Protect that back</h3>
+          <p>Long spines are prone to disc problems (IVDD). Discourage jumping off furniture, use ramps, and when lifting, support the chest <em>and</em> the rear.</p>
+        </article>
+        <article class="card">
+          <h3>⚖️ Stay trim</h3>
+          <p>Extra weight puts extra strain on the back. If you can't feel the ribs, it's time to ease up on the treats.</p>
+        </article>
+        <article class="card">
+          <h3>🪮 Easy coat care</h3>
+          <p>Smooth coats need little more than a weekly rub with a rubber mitt or soft brush, plus the occasional bath.</p>
+        </article>
+        <article class="card">
+          <h3>🧣 Sweater weather</h3>
+          <p>A short coat and a belly close to the ground mean many smooth doxies feel the cold. A jumper is practical, not just cute.</p>
+        </article>
+      </div>
+      <p class="note">Fun guide, not vet advice. Ask your vet about your own dog.</p>
+    </section>
+
+    <section id="meter" class="section">
+      <h2>The Doxie-meter</h2>
+      <p class="intro">How long is too long? (Trick question: there is no such thing.)</p>
+      <div class="meter-dog" data-doxie></div>
+      <label class="meter-control">
+        <span>Stretch</span>
+        <input type="range" min="0" max="100" value="20" data-meter>
+      </label>
+      <p class="meter-readout" aria-live="polite" data-readout></p>
+    </section>
+
+    <section id="facts" class="section facts">
+      <h2>Fetch a fact</h2>
+      <p class="fact" aria-live="polite" data-fact>Press the button. Good dog.</p>
+      <button type="button" class="fetch-btn" data-fetch>Fetch!</button>
+    </section>
+
+    <section id="famous" class="section">
+      <h2>Famous long dogs</h2>
+      <div class="grid three">
+        <article class="card">
+          <h3>🏅 Waldi</h3>
+          <p>A striped dachshund who became the first official Olympic mascot, at the 1972 Summer Games in Munich.</p>
+        </article>
+        <article class="card">
+          <h3>🎨 Lump</h3>
+          <p>A smooth dachshund who moved in with Pablo Picasso and ended up in his paintings.</p>
+        </article>
+        <article class="card">
+          <h3>👑 Queen Victoria's dogs</h3>
+          <p>Queen Victoria kept dachshunds, which helped make the breed fashionable in Britain.</p>
+        </article>
+        <article class="card">
+          <h3>🖼️ Stanley &amp; Boodgie</h3>
+          <p>David Hockney's dachshunds starred in a whole series of his paintings.</p>
+        </article>
+        <article class="card">
+          <h3>🥫 Archie &amp; Amos</h3>
+          <p>Andy Warhol's dachshunds went almost everywhere with him.</p>
+        </article>
+        <article class="card">
+          <h3>🌭 The hot dog</h3>
+          <p>Long sausages were nicknamed "dachshund sausages." Legend links that to the name "hot dog," though historians argue about it.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="quiz" class="section quiz">
+      <h2>Doxie quiz</h2>
+      <div class="quiz-box" data-quiz></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-dog" data-doxie></div>
+    <p>Made with love for long red dogs.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

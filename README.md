@@ -8,10 +8,12 @@ Plain HTML, CSS and JavaScript, with no build step and no dependencies.
 |------|------------|
 | `index.html` | All the page content: sections, facts, famous dogs |
 | `hour-angle.html` | "Marvin at Sea" page: the story of Marvin, with sun and watch demos and its own script |
+| `bonaparte.html` | "The King of New Jersey" page: Joseph and Charlotte Bonaparte, with its own styles and script |
 | `styles.css` | Colors, layout, light/dark mode |
 | `script.js` | The stretchy dog, "Say hi", Doxie-meter, fact fetcher and quiz |
 | `assets/favicon.svg` | Browser tab icon |
 | `assets/marvin-at-sea.svg` | Picture on the home page story card |
+| `assets/bonaparte/` | Print photo and drawing used only by `bonaparte.html` |
 
 ## Run it locally
 

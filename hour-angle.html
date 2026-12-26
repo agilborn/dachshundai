@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Longitude | Long Red Dog</title>
-<meta name="description" content="An interactive guide to Greenwich hour angle, the equation of time and the watches built for sextant navigation.">
+<title>Marvin and the Long Way West | Long Red Dog</title>
+<meta name="description" content="A dachshund sails for New York and gets his longitude wrong. A short story you can play with, about the sun, a watch and 189 missing miles.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,194 +13,215 @@
 <style>
 /* Colors, fonts and buttons come from styles.css. These are the extras this page needs. */
 :root{
-  --paper:var(--bg); --panel:var(--card); --soft:var(--ink-soft); --mark:var(--accent);
   --sea:#d3e6ec; --night:#93a9b2; --land:#fff1e0; --sun:#eda918; --orbit:#1d6f94; --tilt:#7a6212;
-  --serif:"Fredoka","Nunito",system-ui,sans-serif; --sans:"Nunito",system-ui,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root{
   --sea:#35525e; --night:#17262d; --land:#f0d9b5; --sun:#f5bd32; --orbit:#6cc0e4; --tilt:#dcc05a;
 }}
-.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
-.top{display:flex;flex-wrap:wrap;gap:.25rem 1.4rem;padding-block:1rem;border-bottom:1px solid var(--line)}
-.top a{padding:.35rem 0;color:var(--ink)}
-.top a:first-child{margin-right:auto;color:var(--mark)}
+.wrap{max-width:52rem;margin:0 auto;padding:0 1.25rem}
+.top{display:flex;flex-wrap:wrap;gap:.25rem 1.4rem;padding-block:1rem;font-weight:700}
+.top a{padding:.35rem 0;color:var(--ink-soft);text-decoration:none}
+.top a:hover{color:var(--accent)}
+.top a:first-child{margin-right:auto;color:var(--accent)}
 h1,h2,h3{text-wrap:balance}
-h1{font-size:clamp(2.1rem,6vw,3.5rem);margin:0 0 1rem;}
-h2{font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 .75rem}
-h3{font-size:1.2rem;margin:1.8rem 0 .35rem}
-p{margin:0 0 1rem;max-width:64ch}
-li{max-width:62ch;margin-bottom:.45rem}
-main section{padding-block:3rem;border-top:1px solid var(--line)}
-.intro-row{border:0;display:grid;gap:2rem;padding-block:2.5rem 3rem}
-.intro-row>*,.two>*{min-width:0}
-.two{display:grid;gap:2rem}
-@media (min-width:56rem){.intro-row{grid-template-columns:1fr 1.05fr;align-items:center}.two{grid-template-columns:1fr 1fr}}
-.panel{background:var(--panel);border:1px solid var(--line);padding:1.25rem;border-radius:var(--radius);box-shadow:var(--shadow)}
+h1{font-size:clamp(2.2rem,7vw,3.8rem);margin:1.6rem 0 1.2rem}
+.scene{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
 svg{display:block;width:100%;height:auto}
-svg text{font-family:var(--sans);fill:var(--ink)}
-.big{font:600 clamp(1.9rem,6vw,2.7rem)/1.1 var(--serif);color:var(--mark);font-variant-numeric:tabular-nums;margin:0}
-.cap{color:var(--soft);font-size:.98rem;margin:.2rem 0 1rem}
-label{display:flex;justify-content:space-between;gap:1rem;margin-top:.9rem}
-label output{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
-input[type=range]{width:100%;height:2.2rem;margin:0;accent-color:var(--mark);cursor:pointer}
-input[type=time]{font:inherit;font-size:1.1rem;padding:.4rem .6rem;border:1px solid var(--soft);border-radius:12px;background:var(--paper);color:var(--ink)}
+svg text{font-family:"Nunito",system-ui,sans-serif;fill:var(--ink)}
+.story{font-size:1.2rem;line-height:1.65}
+.story>p{max-width:36rem;margin:0 auto 1.15rem}
+.story .sum-line{font-family:"Fredoka",sans-serif;font-style:normal;font-size:1.6rem;color:var(--accent);line-height:1.3}
+.story>.scene{margin:2.4rem 0}
+.demo{font-size:1.0625rem;line-height:1.55;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.4rem 1.25rem;margin:2.4rem 0 2.6rem}
+@media (min-width:44rem){.demo{padding:1.8rem}}
+.demo h2{font-size:1.5rem;margin-bottom:.3rem}
+.hint,.cap{color:var(--ink-soft)}
+.cap{font-size:.98rem;margin:.6rem 0 0}
+.two{display:grid;gap:1.6rem}
+.two>*{min-width:0}
+@media (min-width:44rem){.two{grid-template-columns:1fr 1fr;align-items:center}}
+.big{font:600 clamp(1.7rem,6vw,2.4rem)/1.15 "Fredoka","Nunito",sans-serif;color:var(--accent);font-variant-numeric:tabular-nums;margin:.8rem 0 .2rem}
+label{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:.9rem}
+label output{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+input[type=range]{width:100%;height:2.2rem;margin:0;accent-color:var(--accent);cursor:pointer}
 .btns{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.8rem}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line);vertical-align:top;font-weight:400}
-td:last-child,thead th:last-child{text-align:right;padding-right:0}
-thead th{color:var(--soft)}
+th,td{text-align:left;padding:.5rem .6rem .5rem 0;border-bottom:1px solid var(--line);font-weight:400}
+td:last-child{text-align:right;padding-right:0;white-space:nowrap}
 .sum th,.sum td{font-weight:700;border-bottom:0}
 .key{display:flex;flex-wrap:wrap;gap:.3rem 1.3rem;padding:0;margin:.75rem 0 0;list-style:none}
-.key li{margin:0}
 .key i{display:inline-block;width:1.6rem;border-top:3px solid;vertical-align:middle;margin-right:.45rem}
-#chart{touch-action:pan-y;cursor:ew-resize}
-dl{margin:0}dt{font-weight:700;margin-top:.9rem}dd{margin:.1rem 0 0;max-width:62ch}
-.warn{border:2px dashed var(--line);border-radius:var(--radius);padding:1rem 1.2rem;max-width:68ch}
-.warn p:last-child{margin:0}
-footer{border-top:1px solid var(--line);padding-block:1.5rem 3rem;color:var(--soft)}
+#chart{touch-action:pan-y;cursor:ew-resize;margin-top:1rem}
+.details{border-top:1px solid var(--line);margin-top:3.5rem;padding-top:3rem}
+.details h3{margin:2rem 0 .35rem}
+.details p,.details li,.details dd{max-width:62ch}
+dl{margin:0}dt{font-weight:700;margin-top:.9rem}dd{margin:.1rem 0 0}
+.warn{border:2px dashed var(--line);border-radius:var(--radius);padding:1rem 1.2rem;margin-top:2rem}
+.warn p{margin:0}
+footer{border-top:1px solid var(--line);margin-top:3rem;padding-block:1.5rem 3rem}
 </style>
 </head>
 <body>
 <div class="wrap">
-
 <nav class="top" aria-label="Page">
   <a href="index.html">&larr; Back to the dachshunds</a>
-  <a href="#eot">Sun vs clock</a>
-  <a href="#find">Find longitude</a>
-  <a href="#watches">Watches</a>
-  <a href="#terms">Terms</a>
+  <a href="#mistake">The mistake</a>
+  <a href="#details">The details</a>
 </nav>
-
 <main>
-<section class="intro-row">
-  <div>
-    <h1>Finding longitude with the sun and a watch</h1>
-    <p>The sun crosses 15 degrees of longitude every hour. If you know the exact time in Greenwich, you know which longitude the sun is over. When the sun is at its highest for you, that longitude is yours.</p>
-    <p class="big" id="gha">&nbsp;</p>
-    <p class="cap" id="ghaCap">Greenwich hour angle of the sun</p>
-    <table aria-label="How the hour angle is worked out"><tbody>
-      <tr><th scope="row" id="r1">Hours past noon UTC &times; 15</th><td id="v1"></td></tr>
-      <tr><th scope="row" id="r2">Equation of time</th><td id="v2"></td></tr>
-      <tr class="sum"><th scope="row">Sun is over</th><td id="v3"></td></tr>
+<article class="story">
+  <h1>Marvin and the Long Way West</h1>
+  <div class="scene"><svg id="sceneDay" viewBox="0 0 800 380" role="img" aria-label="Marvin, a red dachshund in a captain's cap, stands on the deck of a small sailboat on an empty ocean"></svg></div>
+  <p style="margin-top:2.2rem">Marvin was eleven inches tall and nineteen inches long, and he was lost.</p>
+  <p>Not completely lost. He knew exactly how far north he was. The noon sun's height told him that. It was the <em>long</em> part he was having trouble with: how far west he'd sailed from England, and how much ocean was left before New York.</p>
+  <p>There are no signs out there. He had checked.</p>
+  <p>What he did have was a sextant, a watch set to Greenwich time, and the sun, which crosses 15 degrees of the world every hour and has never once stopped to sniff anything. Know the time in Greenwich, and you know which line of longitude the sun is standing on.</p>
+
+  <section class="demo" id="sun-now">
+    <h2>Where is the sun right now?</h2>
+    <p class="hint">Drag the time and watch it go round.</p>
+    <div class="two">
+      <svg id="dial" viewBox="0 0 440 440" role="img" aria-label="Earth seen from above the North Pole, with the sun's position marked in degrees west of Greenwich"></svg>
+      <div>
+        <p class="big" id="gha" style="margin-top:0">&nbsp;</p>
+        <p class="cap" style="margin:0" id="ghaCap"></p>
+        <label for="time">Time in Greenwich <output id="timeO"></output></label>
+        <input type="range" id="time" min="0" max="1439" step="1">
+        <div class="btns"><button id="play" type="button">Play one day</button><button id="now" type="button">Back to now</button></div>
+      </div>
+    </div>
+    <p class="cap">Earth from above the North Pole, numbered in degrees west of Greenwich. The darker half is night at the equator.</p>
+  </section>
+
+  <p>So on November 3, Marvin waited for the sun to reach its highest point. When it did, it was on his line. He looked at his watch: 16:30. Four and a half hours past noon, times 15.</p>
+  <p class="sum-line">67.5 degrees west.</p>
+  <p>He measured the chart with his paws. Three hundred miles to New York. At five knots, sixty hours. He had taken the same sight yesterday and the day before, and all three agreed perfectly.</p>
+  <p>Marvin tied off the wheel and went to bed.</p>
+
+  <section class="demo" id="sight">
+    <h2>Take the sight yourself</h2>
+    <p class="hint">Move the watch until the sun is as high as it gets.</p>
+    <svg id="sky" viewBox="0 0 400 215" role="img" aria-label="The sun's path across the southern sky around midday"></svg>
+    <label for="watch">Marvin's watch <output id="watchO"></output></label>
+    <input type="range" id="watch" min="870" max="1110" step="1" value="900">
+    <table aria-label="Marvin's sight"><tbody>
+      <tr><th scope="row">Sun's height</th><td id="alt"></td></tr>
+      <tr class="sum"><th scope="row" id="sightMsg"></th><td id="sightLon"></td></tr>
     </tbody></table>
-  </div>
-  <div class="panel">
-    <svg id="dial" viewBox="0 0 440 440" role="img" aria-label="Earth seen from above the North Pole, with the sun's position marked in degrees west of Greenwich"></svg>
-    <p class="cap" style="margin-top:.6rem">Earth from above the North Pole. Degrees west of Greenwich run clockwise. The darker half is night at the equator. The dashed circle is where the sun would be if it kept clock time.</p>
-    <label for="time">Time (UTC) <output id="timeO"></output></label>
-    <input type="range" id="time" min="0" max="1439" step="1">
-    <label for="day1">Date <output class="dayO"></output></label>
-    <input type="range" id="day1" class="day" min="0" max="364" step="1">
-    <div class="btns"><button id="now" type="button">Use current time</button><button id="play" type="button">Play one day</button></div>
-  </div>
-</section>
+  </section>
 
-<section id="gha-doc">
-  <h2>What is Greenwich hour angle?</h2>
-  <p>Think of the sun as a spotlight circling the globe westward once a day. Greenwich hour angle, or GHA, is the longitude line the spotlight is on. It is 0&deg; when the sun crosses Greenwich and grows to 360&deg; by the next crossing.</p>
-  <p>Longitude stops at 180&deg; and is labelled east or west, so GHA needs one small conversion:</p>
-  <ul>
-    <li><strong>GHA up to 180&deg;:</strong> the sun is over that many degrees west.</li>
-    <li><strong>GHA above 180&deg;:</strong> subtract it from 360 to get degrees east.</li>
-  </ul>
-  <p>Time matters this much because the sun never waits. A clock that is wrong by 4 seconds moves your position by 1 nautical mile at the equator.</p>
-</section>
+  <p>Three sights can agree and all be wrong. The sun is not a clock. It runs ahead in some months and behind in others, and in early November it runs sixteen minutes ahead.</p>
+  <p>Marvin was not at 67.5 degrees. He was at 71.6. New York was not sixty hours away. It was twenty-two.</p>
 
-<section id="eot">
-  <h2>Why the sun disagrees with the clock</h2>
-  <p>A clock is a metronome: every day is 24 hours. The sun is a drummer who speeds up and slows down through the year. The gap between them is the <strong>equation of time</strong>.</p>
-  <div class="panel">
-    <p class="big" id="eotV">&nbsp;</p>
-    <p class="cap" id="eotC"></p>
-    <svg id="chart" role="img" aria-label="Line chart of the equation of time through the year, with the separate effects of Earth's orbit and tilt"></svg>
+  <section class="demo" id="mistake">
+    <h2>How long is Marvin's mistake?</h2>
+    <p class="hint">His middle is as long as the error. Change the date and see him stretch, shrink and turn around.</p>
+    <svg id="ruler" viewBox="0 0 400 160" role="img" aria-label="Real and mistaken positions on a longitude scale, with Marvin stretched to the size of the mistake"></svg>
+    <div class="two" style="align-items:start">
+      <div>
+        <p class="big" id="err" aria-live="polite"></p>
+        <p class="cap" style="margin:0 0 .6rem" id="errC"></p>
+        <table aria-label="Longitude result"><tbody>
+          <tr><th scope="row">Where he is</th><td id="lonT"></td></tr>
+          <tr><th scope="row">Where he thinks he is</th><td id="lonF"></td></tr>
+        </tbody></table>
+      </div>
+      <div>
+        <label for="day3">Date <output class="dayO"></output></label>
+        <input type="range" id="day3" class="day" min="0" max="364" step="1">
+        <label for="lat">Latitude <output id="latO"></output></label>
+        <input type="range" id="lat" min="0" max="70" step="1" value="40">
+        <label for="peak">Sun peaked at <output id="peakO"></output></label>
+        <input type="range" id="peak" min="0" max="1435" step="5" value="990">
+        <div class="btns"><button type="button" id="marvinDay">Marvin's day</button><button type="button" id="feb">Try February 11</button></div>
+      </div>
+    </div>
+  </section>
+
+  <p>He slept through the afternoon. He slept through the night. Just before dawn, with the coast eighteen miles off and nobody steering, his nose woke up without him.</p>
+  <p>Mustard. Onions. <em>Hot dogs.</em></p>
+  <div class="scene"><svg id="sceneNight" viewBox="0 0 800 380" role="img" aria-label="Before dawn, Marvin's boat drifts toward a city skyline and the smell of a lit hot dog cart"></svg></div>
+  <p>Marvin sat up. You cannot smell a hot dog from two hundred miles away. He had tried. Either his nose was wrong or his math was, and his nose had never been wrong.</p>
+  <p>He opened the almanac to November 3, and there it was: <em>sun ahead, 16 minutes.</em></p>
+
+  <section class="demo" id="year">
+    <h2>The sun against the clock, all year</h2>
+    <p class="hint">Drag across the chart to pick a day.</p>
+    <p class="big" id="eotV" style="margin-top:0">&nbsp;</p>
+    <p class="cap" style="margin:0" id="eotC"></p>
+    <svg id="chart" role="img" aria-label="Line chart of how far the sun runs ahead of or behind the clock through the year, with its two causes"></svg>
     <ul class="key">
-      <li><i style="border-color:var(--mark)"></i>Total</li>
+      <li><i style="border-color:var(--accent)"></i>Sun vs clock</li>
       <li><i style="border-color:var(--orbit);border-top-style:dashed"></i>Oval orbit</li>
       <li><i style="border-color:var(--tilt);border-top-style:dotted"></i>Tilted axis</li>
     </ul>
     <label for="day2">Date <output class="dayO"></output></label>
     <input type="range" id="day2" class="day" min="0" max="364" step="1">
-  </div>
-  <div class="two">
-    <div><h3>Cause 1: the orbit is an oval</h3>
-    <p>Earth moves fastest in early January, when it is nearest the sun, and slowest in July. As it moves along, it must turn a little more than a full circle to face the sun again. That extra turn is larger when Earth is moving faster. Alone, this shifts the sun by up to about 8 minutes.</p></div>
-    <div><h3>Cause 2: the axis is tilted</h3>
-    <p>The sun's yearly path is slanted against the equator, and only its east-west movement affects the time. Near the equinoxes, part of the movement goes north-south. Near the solstices, almost all of it is east-west. Alone, this shifts the sun by up to about 10 minutes.</p></div>
-  </div>
-  <p>A single day is never off by more than about 30 seconds. The differences pile up over weeks, which is how the total reaches 16 minutes in early November.</p>
-</section>
+  </section>
 
-<section id="find">
-  <h2>Find your longitude, then forget the correction</h2>
-  <p>Suppose you are at sea and your sextant shows the sun at its highest point. Enter the UTC time on your watch at that moment, and see where you are. Then see where you would think you are if you skipped the equation of time.</p>
-  <div class="panel two">
-    <div>
-      <label for="peak" style="align-items:center">UTC when the sun peaked <input type="time" id="peak" value="16:30"></label>
-      <label for="day3">Date <output class="dayO"></output></label>
-      <input type="range" id="day3" class="day" min="0" max="364" step="1">
-      <label for="lat">Your latitude <output id="latO"></output></label>
-      <input type="range" id="lat" min="0" max="70" step="1" value="40">
-      <div class="btns"><button type="button" data-md="10-3">Try early November</button><button type="button" data-md="1-11">Try mid-February</button></div>
-    </div>
-    <div>
-      <table aria-label="Longitude result"><tbody>
-        <tr><th scope="row">Your real longitude</th><td id="lonT"></td></tr>
-        <tr><th scope="row">Without the correction</th><td id="lonF"></td></tr>
-      </tbody></table>
-      <p class="big" id="err" style="margin-top:1rem" aria-live="polite"></p>
-      <p class="cap" id="errC"></p>
-      <svg id="ruler" viewBox="0 0 400 152" role="img" aria-label="Real and mistaken positions on a longitude scale, with a dachshund stretched to the size of the mistake"></svg>
-      <p class="cap" style="margin:.6rem 0 0">The dog's stretchy middle is as long as your mistake. This is the one place where shorter is better.</p>
-    </div>
-  </div>
+  <p>He turned the bezel on his watch by sixteen minutes. Four more degrees appeared, and 189 miles of ocean vanished. Marvin went back to his usual length.</p>
 
-  <h3>Why this mistake is dangerous</h3>
-  <p>It does not look like a mistake. Every sight that week is off by nearly the same amount, so your positions agree with each other and are all wrong, like a bathroom scale that always reads 20 pounds light. Latitude from a noon sight is unaffected, because it depends on the sun's height and not on the time.</p>
-  <h3>How navigators avoid it</h3>
-  <p>A modern nautical almanac lists the sun's GHA for every hour with the correction already included. Adding the equation of time to an almanac GHA would apply it twice.</p>
-  <h3>The peak is hard to time</h3>
-  <p>The sun seems to hang still at its highest point. Navigators often take one sight before noon and another after it at the same height, then use the midpoint. A moving ship and the sun's own north-south drift add small corrections that this demo leaves out.</p>
-</section>
+  <section class="demo" id="bezel-demo">
+    <h2>Turn the bezel</h2>
+    <p class="hint">Slide it all the way to put Marvin right.</p>
+    <svg id="fix" viewBox="0 0 400 160" role="img" aria-label="Marvin shrinking to his normal length as the correction is applied"></svg>
+    <label for="bezel">Bezel <output id="bezelO"></output></label>
+    <input type="range" id="bezel" min="0" max="100" step="1" value="0">
+    <table aria-label="Corrected longitude"><tbody>
+      <tr><th scope="row">Watch now says</th><td id="fixLon"></td></tr>
+      <tr class="sum"><th scope="row" id="fixMsg"></th><td id="fixErr"></td></tr>
+    </tbody></table>
+  </section>
 
-<section id="watches">
-  <h2>Watches built for the job</h2>
-  <h3>Weems Second-Setting watch, 1929</h3>
-  <p>US Navy navigator Philip Van Horn Weems worked with Longines on a watch with a turning seconds dial. A navigator could line the dial up with a radio time signal and leave the hands running.</p>
-  <h3>Lindbergh Hour Angle watch, 1931</h3>
-  <p>After his Atlantic flight, Charles Lindbergh built on the Weems idea with Longines. The dial reads in degrees as well as hours, and the bezel turns to apply the equation of time. It does the sum at the top of this page on your wrist. You still need a sextant and an almanac.</p>
-  <p>To read one, add three parts:</p>
-  <table><thead><tr><th scope="col">Part of the watch</th><th scope="col">What it adds</th></tr></thead><tbody>
-    <tr><td>Hour hand</td><td>15&deg; per hour</td></tr>
-    <tr><td>Minute hand</td><td>1&deg; per 4 minutes</td></tr>
-    <tr><td>Bezel</td><td>Equation of time</td></tr>
-  </tbody></table>
-  <p style="margin-top:1rem">One turn of the hour hand covers 180&deg;, so you must know whether it is before or after noon in Greenwich.</p>
-  <h3>Omega Megaquartz Marine Chronometer, 1980</h3>
-  <p>The French Navy still required a clock on board that worked without satellites or radio. In 1978 its hydrographic service asked for a quartz one. Omega's winning ship's clock was rated to drift less than 5 seconds a year.</p>
-</section>
+  <p>Then he took the wheel, and by mid-morning he was tied up in New York with mustard on his nose.</p>
+  <p>He still takes the noon sight every day. But he turns the bezel first.</p>
+</article>
 
-<section id="terms">
-  <h2>Terms</h2>
+<section class="details" id="details">
+  <h2>The details, for people who dig</h2>
+
+  <h3>What's true in the story</h3>
+  <p>The navigation is real. On November 3 at 40&deg; north, skipping the correction puts you about 189 nautical miles too far east, and the hours to New York follow from that at five knots. Smelling a hot dog from 18 miles out is between Marvin and his nose.</p>
+
+  <h3>What the watch is working out</h3>
+  <p>It is called the Greenwich hour angle, or GHA: how many degrees west of Greenwich the sun is. It starts at 0&deg; when the sun crosses Greenwich and reaches 360&deg; at the next crossing. Up to 180&deg;, it is the sun's west longitude. Above that, subtract it from 360 to get degrees east.</p>
+  <p>The clock has to be good. An error of 4 seconds moves you 1 nautical mile at the equator.</p>
+
+  <h3>Why the sun disagrees with the clock</h3>
+  <p>A clock is a metronome. The sun is a drummer who speeds up and slows down. The gap between them is the equation of time, and it has two causes:</p>
+  <ul>
+    <li><strong>The orbit is an oval.</strong> Earth moves fastest in early January and slowest in July, so it needs a different amount of extra turn each day to face the sun again. Alone, this is worth up to about 8 minutes.</li>
+    <li><strong>The axis is tilted.</strong> The sun's yearly path slants across the equator, and only its east-west movement affects the time. Alone, this is worth up to about 10 minutes.</li>
+  </ul>
+  <p>No single day is off by more than about 30 seconds. The differences pile up over weeks.</p>
+
+  <h3>What real navigators do</h3>
+  <p>A modern nautical almanac lists the sun's GHA for every hour with the correction already included, so adding it again would be its own mistake. And because the sun seems to hang still at the top, they often take one sight before noon and one after at the same height, then use the midpoint.</p>
+
+  <h3>The watches</h3>
+  <ul>
+    <li><strong>Weems Second-Setting, 1929.</strong> US Navy navigator Philip Van Horn Weems and Longines made a watch with a turning seconds dial, to match a radio time signal without stopping the hands.</li>
+    <li><strong>Lindbergh Hour Angle, 1931.</strong> Charles Lindbergh built on it. The dial reads in degrees, and the bezel turns to apply the equation of time. This is the kind of watch Marvin has.</li>
+    <li><strong>Omega Megaquartz Marine Chronometer, 1980.</strong> A quartz ship's clock made for the French Navy, which wanted a clock that worked without satellites or radio. It was rated to drift less than 5 seconds a year.</li>
+  </ul>
+
+  <h3>Terms</h3>
   <dl>
-    <dt>Sextant</dt><dd>A hand-held instrument that measures the angle between two things, usually the sun or a star and the horizon.</dd>
-    <dt>UTC</dt><dd>The world's standard time. For this purpose it is the same as Greenwich Mean Time.</dd>
-    <dt>Greenwich hour angle (GHA)</dt><dd>How far west of Greenwich the sun or a star is, from 0&deg; to 360&deg;.</dd>
-    <dt>Equation of time</dt><dd>Sundial time minus clock time. It is positive when the sun is ahead.</dd>
-    <dt>Nautical mile</dt><dd>1,852 metres, or about 1.15 miles. One minute of longitude at the equator is roughly this long.</dd>
-    <dt>Marine chronometer</dt><dd>A very accurate clock carried on a ship to find longitude.</dd>
+    <dt>Sextant</dt><dd>A hand-held instrument that measures the angle between two things, usually the sun and the horizon.</dd>
+    <dt>Bezel</dt><dd>The ring around a watch dial. On an Hour Angle watch, it turns.</dd>
+    <dt>Knot</dt><dd>One nautical mile per hour, about 1.15 mph.</dd>
+    <dt>Nautical mile</dt><dd>1,852 meters, or about 1.15 miles. Every mile on this page is a nautical one.</dd>
   </dl>
-</section>
 
-<section>
-  <h2>Accuracy and sources</h2>
-  <div class="warn"><p><strong>This page is for learning, not for navigating.</strong> The sun's position comes from a standard short formula. For a real passage, use a current nautical almanac.</p></div>
-  <ul style="margin-top:1.5rem">
+  <h3>Sources</h3>
+  <ul>
     <li><a href="https://timeandnavigation.si.edu/multimedia-asset/longines-lindbergh-hour-angle-watch-0">Smithsonian: Longines Lindbergh Hour Angle watch</a></li>
     <li><a href="https://timetransformed.com/2017/05/31/longines-lindbergh-hour-angle-watch-90th-anniversary/">Time Transformed: how the Hour Angle watch is read</a></li>
     <li><a href="https://www.hispotion.com/longines-lindbergh-hour-angle-watch-109568">Hispotion: from the Weems watch to the Hour Angle</a></li>
     <li><a href="https://en.wikipedia.org/wiki/Omega_Marine_Chronometer">Wikipedia: Omega Marine Chronometer</a></li>
     <li><a href="https://en.wikipedia.org/wiki/Celestial_navigation">Wikipedia: Celestial navigation</a></li>
   </ul>
+  <div class="warn"><p><strong>For learning, not for navigating.</strong> The sun's position here comes from a standard short formula. At sea, use a current nautical almanac. Or a dachshund.</p></div>
 </section>
 </main>
 <footer><a href="index.html">&larr; Back to the dachshunds</a></footer>
@@ -213,136 +234,163 @@ const $=id=>document.getElementById(id), R=Math.PI/180, YEAR=new Date().getUTCFu
 const wrap=(x,n)=>((x%n)+n)%n;
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const dayOf=(m,d)=>Math.round((Date.UTC(YEAR,m,d)-Date.UTC(YEAR,0,1))/864e5);
-const DAYS=dayOf(11,31)+1;
+const DAYS=dayOf(11,31)+1, NOV3=dayOf(10,3), LAT=40, PEAK=990;
 
-/* Low-precision solar position. Returns minutes; positive = sun ahead of clock. */
-function eot(day,min){
+/* Low-precision solar position. Times in minutes; positive = sun ahead of clock. */
+function sun(day,min){
   const n=(Date.UTC(YEAR,0,1)+day*864e5+min*6e4-Date.UTC(2000,0,1,12))/864e5;
   const L=280.460+0.9856474*n, g=(357.528+0.9856003*n)*R;
   const c=1.915*Math.sin(g)+0.020*Math.sin(2*g), lam=(L+c)*R, e=(23.439-4e-7*n)*R;
   const ra=Math.atan2(Math.cos(e)*Math.sin(lam),Math.cos(lam))/R;
   const total=(wrap(L-ra+180,360)-180)*4;
-  return {total, orbit:-c*4, tilt:total+c*4};
+  return {total, orbit:-c*4, tilt:total+c*4, dec:Math.asin(Math.sin(e)*Math.sin(lam))/R};
 }
 const meanGHA=min=>wrap((min-720)/4,360);
-const gha=(day,min)=>wrap((min-720)/4+eot(day,min).total/4,360);
+const gha=(day,min)=>wrap((min-720)/4+sun(day,min).total/4,360);
 const lon=g=>{g=wrap(Math.round(g*10)/10,360);return g===0?'0.0°':g===180?'180.0°':g<180?g.toFixed(1)+'° W':(360-g).toFixed(1)+'° E'};
 const hm=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.floor(m%60)).padStart(2,'0');
 const ms=x=>{const s=Math.round(Math.abs(x)*60);return Math.floor(s/60)+' min '+String(s%60).padStart(2,'0')+' s'};
-const signed=(x,d)=>{const r=Math.abs(x).toFixed(d);return (Number(r)===0?'':x<0?'−':'+')+r};
 const dayName=d=>{const t=new Date(Date.UTC(YEAR,0,1+d));return MON[t.getUTCMonth()]+' '+t.getUTCDate()};
+const miles=(e,la)=>Math.round(Math.abs(e)*15*Math.cos(la*R));
+const plural=n=>n+' nautical mile'+(n===1?'':'s');
 
-const S={day:0,min:0,live:true};
-let timer=null;
+/* ---- Marvin: the home page dog, plus a captain's cap ---- */
+const REAR='<path d="M74 60 Q 34 54 12 26" fill="none" stroke="var(--dog)" stroke-width="9" stroke-linecap="round"/><path d="M62 92 h14 v36 a4 4 0 0 1 -4 4 h-14 a3 3 0 0 1 -1 -5 l5 -3 z" fill="var(--dog-shade)"/><path d="M90 50 L62 50 Q38 52 38 76 Q38 100 62 100 L90 100 Z" fill="var(--dog)"/><path d="M44 88 h15 v40 a4 4 0 0 1 -4 4 h-15 a3 3 0 0 1 -1 -5 l5 -3 z" fill="var(--dog)"/>';
+const FRONT='<path d="M18 92 h13 v34 a4 4 0 0 0 4 4 h5 a3 3 0 0 1 0 6 h-18 a4 4 0 0 1 -4 -4 z" fill="var(--dog-shade)"/><path d="M0 50 L28 50 Q50 52 56 72 L58 88 Q56 102 38 102 L0 100 Z" fill="var(--dog)"/><path d="M26 54 Q38 30 64 20 L82 30 Q62 48 56 74 Z" fill="var(--dog)"/><path d="M38 92 h14 v34 a4 4 0 0 0 4 4 h5 a3 3 0 0 1 0 6 h-19 a4 4 0 0 1 -4 -4 z" fill="var(--dog)"/><ellipse cx="84" cy="28" rx="22" ry="17" fill="var(--dog)"/><path d="M88 15 Q112 17 136 31 Q143 36 136 41 Q114 47 90 44 Z" fill="var(--dog)"/><circle cx="137" cy="35" r="5" fill="var(--nose)"/><path d="M110 42 Q119 45 127 42" fill="none" stroke="var(--dog-ink)" stroke-width="2" stroke-linecap="round"/><circle cx="96" cy="24" r="3.4" fill="var(--nose)"/><circle cx="97.2" cy="22.8" r="1.1" fill="#fff"/><path d="M74 16 Q60 20 62 44 Q66 58 77 51 Q83 36 81 21 Z" fill="var(--dog-shade)"/>';
+const CAP='<path d="M65 17 Q63 1 84 0 Q104 1 103 14 Z" fill="#f7f1e6" stroke="#22344a" stroke-width="1.5"/><path d="M65 12 L103 10 L104 17 L66 20 Z" fill="#22344a"/><path d="M96 16 Q108 14 115 21 L97 20 Z" fill="#22344a"/>';
+const marvin=len=>`${REAR}<rect x="89" y="50" width="${len+2}" height="50" fill="var(--dog)"/><g transform="translate(${90+len} 0)">${FRONT}${CAP}</g>`;
+
+/* ---- scenes: west is left, so Marvin sails left ---- */
+function boat(x,y,k){return `<g transform="translate(${x} ${y}) scale(${k})">
+  <path d="M204 14V172" stroke="#7a4a2a" stroke-width="7" stroke-linecap="round"/>
+  <path d="M196 24 Q120 80 34 158 H196 Z" fill="#fffaf0"/><path d="M212 20 Q268 90 286 150 H212 Z" fill="#fbe3c0"/>
+  <g transform="translate(182 103) scale(-.5 .5)">${marvin(64)}</g>
+  <path d="M4 168 H292 L272 212 Q268 220 256 220 H62 Q48 220 40 210 Z" fill="#a33d1f"/><path d="M4 168 H292 L288 179 H12 Z" fill="#f3d9b1"/></g>`}
+const wave=(y,c,s)=>{let d=`M-40 ${y}`;for(let x=-40;x<840;x+=80)d+=`q20 ${-s} 40 0t40 0`;return `<path d="${d}V400H-40Z" fill="${c}"/>`};
+$('sceneDay').innerHTML=`<rect width="800" height="380" fill="#cfe8ee"/><circle cx="640" cy="82" r="40" fill="#f3b32b"/><circle cx="640" cy="82" r="56" fill="none" stroke="#f3b32b" stroke-width="3" stroke-dasharray="3 14" stroke-linecap="round"/>`+
+  wave(262,'#8fc3cf',9)+boat(230,72,1.05)+wave(288,'#5aa0b0',10)+wave(330,'#3c8294',10);
+(function(){
+  let s='<rect width="800" height="380" fill="#1b2a44"/><rect y="170" width="800" height="100" fill="#43405f"/><rect y="226" width="800" height="44" fill="#a4605a"/>';
+  for(const [x,y] of [[60,40],[150,88],[250,34],[330,96],[395,52],[640,44],[600,120],[765,32],[215,130],[700,150]])s+=`<circle cx="${x}" cy="${y}" r="2.2" fill="#f6ecd2"/>`;
+  s+='<path d="M700 60a26 26 0 1 0 14 40a22 22 0 0 1 -14 -40z" fill="#f6ecd2"/>';
+  for(const [x,w,h] of [[0,34,70],[36,24,112],[62,30,84],[94,20,136],[116,34,62],[152,22,92]]){s+=`<rect x="${x}" y="${262-h}" width="${w}" height="${h+20}" fill="#121b2e"/>`;for(let yy=272-h;yy<248;yy+=17)for(let xx=x+6;xx<x+w-6;xx+=9)if((xx*7+yy*3)%5<2)s+=`<rect x="${xx}" y="${yy}" width="4" height="6" fill="#f3b32b"/>`}
+  s+='<path d="M0 262H226Q240 262 248 290H0Z" fill="#0e1626"/>';
+  s+='<g transform="translate(184 206)"><path d="M22 6V34" stroke="#f7f1e6" stroke-width="2.5"/><path d="M-6 12Q22 -18 50 12Z" fill="#d9482b"/><path d="M12 12Q22 -16 32 12Z" fill="#fff1d6"/><rect x="2" y="32" width="42" height="20" rx="3" fill="#f3b32b"/><circle cx="12" cy="55" r="5" fill="#f7f1e6"/><circle cx="35" cy="55" r="5" fill="#f7f1e6"/><rect x="11" y="37" width="24" height="8" rx="4" fill="#f7dfb4"/><rect x="8" y="38.500" width="30" height="5" rx="2.500" fill="#a5371c"/></g>';
+  s+='<path d="M244 214q22 -16 44 0t44 0t44 -4" fill="none" stroke="#f6d9a8" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/><path d="M246 230q22 -16 44 0t44 0t38 -6" fill="none" stroke="#f6d9a8" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"/>';
+  $('sceneNight').innerHTML=s+wave(276,'#2c4a62',7)+boat(400,104,.95)+wave(300,'#21394f',9)+wave(338,'#182b3e',9);
+})();
+
+/* ---- 1. the dial: Greenwich at top, west runs clockwise ---- */
+const S={day:0,min:0,live:true}; let timer=null;
 function setNow(){const t=new Date();S.day=dayOf(t.getUTCMonth(),t.getUTCDate());S.min=t.getUTCHours()*60+t.getUTCMinutes()+t.getUTCSeconds()/60}
-
-/* ---- polar dial: Greenwich at top, west runs clockwise ---- */
 const C=220,pt=(a,r)=>[C+r*Math.sin(a*R),C-r*Math.cos(a*R)].map(v=>v.toFixed(1));
 const PLACES=[['New York',74],['Las Vegas',115],['Honolulu',158],['Tokyo',220],['Delhi',283],['Cairo',329]];
 function drawDial(){
-  const g=gha(S.day,S.min), m=meanGHA(S.min), r=140; let h='';
-  h+=`<circle cx="${C}" cy="${C}" r="${r}" fill="var(--sea)"/>`;
-  const a=pt(g+90,r), b=pt(g+270,r);
-  h+=`<path d="M${a} A${r} ${r} 0 0 1 ${b} Z" fill="var(--night)"/>`;
-  for(let d=0;d<360;d+=15){const p=pt(d,r),q=pt(d,d%45?r+6:r+11);h+=`<path d="M${p}L${q}" stroke="var(--soft)" stroke-width="1.5"/>`;
-    if(d%45===0){const t=pt(d,r+26);h+=`<text x="${t[0]}" y="${+t[1]+5}" text-anchor="middle" font-size="15">${d}°</text>`}}
-  h+=`<circle cx="${C}" cy="${C}" r="${r}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
-  const z=pt(0,r);h+=`<path d="M${C} ${C}L${z}" stroke="var(--ink)" stroke-width="2"/>`;
-  const gs=pt(g,58),g0=pt(0,58);
-  h+=`<path d="M${g0} A58 58 0 ${g>180?1:0} 1 ${gs}" fill="none" stroke="var(--mark)" stroke-width="4"/>`;
-  h+=`<path d="M${C} ${C}L${pt(g,186)}" stroke="var(--mark)" stroke-width="2.5"/>`;
-  const halo='paint-order="stroke" stroke="var(--panel)" stroke-width="4" stroke-linejoin="round"';
-  for(const [n,d] of PLACES){const p=pt(d,112);h+=`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="var(--land)" stroke="var(--ink)" stroke-width="1.5"/><text x="${p[0]}" y="${+p[1]-9}" text-anchor="middle" font-size="14" ${halo}>${n}</text>`}
-  h+=`<text x="${C}" y="${C-r+20}" text-anchor="middle" font-size="14" ${halo}>Greenwich</text>`;
-  const s=pt(g,200),k=pt(m,200);
-  h+=`<circle cx="${s[0]}" cy="${s[1]}" r="15" fill="var(--sun)" stroke="var(--ink)" stroke-width="1.5"/>`;
-  h+=`<circle cx="${k[0]}" cy="${k[1]}" r="15" fill="none" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="4 3"/>`;
+  const g=gha(S.day,S.min),r=140;let h=`<circle cx="${C}" cy="${C}" r="${r}" fill="var(--sea)"/><path d="M${pt(g+90,r)} A${r} ${r} 0 0 1 ${pt(g+270,r)} Z" fill="var(--night)"/>`;
+  for(let d=0;d<360;d+=15){h+=`<path d="M${pt(d,r)}L${pt(d,d%45?r+6:r+11)}" stroke="var(--ink-soft)" stroke-width="1.5"/>`;
+    if(d%45===0){const t=pt(d,r+27);h+=`<text x="${t[0]}" y="${+t[1]+6}" text-anchor="middle" font-size="17">${d}°</text>`}}
+  h+=`<circle cx="${C}" cy="${C}" r="${r}" fill="none" stroke="var(--ink)" stroke-width="1.5"/><path d="M${C} ${C}L${pt(0,r)}" stroke="var(--ink)" stroke-width="2"/>`;
+  h+=`<path d="M${pt(0,58)} A58 58 0 ${g>180?1:0} 1 ${pt(g,58)}" fill="none" stroke="var(--accent)" stroke-width="4"/><path d="M${C} ${C}L${pt(g,186)}" stroke="var(--accent)" stroke-width="2.5"/>`;
+  const halo='paint-order="stroke" stroke="var(--card)" stroke-width="4" stroke-linejoin="round"';
+  for(const [n,d] of PLACES){const p=pt(d,108);h+=`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="var(--land)" stroke="var(--ink)" stroke-width="1.5"/><text x="${p[0]}" y="${+p[1]-9}" text-anchor="middle" font-size="16" ${halo}>${n}</text>`}
+  h+=`<text x="${C}" y="${C-r+21}" text-anchor="middle" font-size="16" ${halo}>Greenwich</text>`;
+  const s=pt(g,200);h+=`<circle cx="${s[0]}" cy="${s[1]}" r="16" fill="var(--sun)" stroke="var(--ink)" stroke-width="1.5"/>`;
   $('dial').innerHTML=h;
-}
-
-/* ---- yearly chart ---- */
-let geo=null;
-function drawChart(){
-  const W=Math.max(280,$('chart').parentNode.clientWidth-40),H=Math.min(340,Math.max(240,W*.5)),l=38,r=8,t=12,b=28;
-  const x=d=>l+d/(DAYS-1)*(W-l-r), y=v=>t+(18-v)/36*(H-t-b); geo={W,l,r};
-  let h='';
-  for(const v of [-15,-10,-5,0,5,10,15])h+=`<path d="M${l} ${y(v)}H${W-r}" stroke="var(--${v?'line':'soft'})"/><text x="${l-7}" y="${y(v)+4}" text-anchor="end" font-size="12">${v>0?'+':v<0?'−':''}${Math.abs(v)}</text>`;
-  const step=W<520?2:1;
-  for(let m=0;m<12;m+=step)h+=`<text x="${x(dayOf(m,1))}" y="${H-8}" font-size="12">${MON[m].slice(0,3)}</text>`;
-  h+=`<text x="${l+6}" y="${y(18)+10}" font-size="12">minutes, sun ahead</text><text x="${l+6}" y="${y(-18)-3}" font-size="12">sun behind</text>`;
-  const line=(k,c,w,dash)=>{let p='';for(let d=0;d<DAYS;d+=2)p+=(d?'L':'M')+x(d).toFixed(1)+' '+y(eot(d,720)[k]).toFixed(1);return `<path d="${p}" fill="none" stroke="var(--${c})" stroke-width="${w}" ${dash}/>`};
-  h+=line('orbit','orbit',2,'stroke-dasharray="7 4"')+line('tilt','tilt',2.2,'stroke-dasharray="1.5 4" stroke-linecap="round"')+line('total','mark',3.2,'');
-  const e=eot(S.day,720).total;
-  h+=`<path d="M${x(S.day)} ${t}V${H-b}" stroke="var(--ink)"/><circle cx="${x(S.day)}" cy="${y(e)}" r="6.5" fill="var(--mark)" stroke="var(--panel)" stroke-width="2"/>`;
-  $('chart').setAttribute('viewBox',`0 0 ${W} ${H}`);$('chart').innerHTML=h;
-  $('eotV').textContent=ms(e)+(Math.abs(e)<1/120?'':e>0?' ahead':' behind');
-  $('eotC').textContent='Where the sun is compared with the clock on '+dayName(S.day);
-}
-
-/* ---- longitude finder ---- */
-/* Same drawing as the home page dog. */
-const REAR='<path d="M74 60 Q 34 54 12 26" fill="none" stroke="var(--dog)" stroke-width="9" stroke-linecap="round"/><path d="M62 92 h14 v36 a4 4 0 0 1 -4 4 h-14 a3 3 0 0 1 -1 -5 l5 -3 z" fill="var(--dog-shade)"/><path d="M90 50 L62 50 Q38 52 38 76 Q38 100 62 100 L90 100 Z" fill="var(--dog)"/><path d="M44 88 h15 v40 a4 4 0 0 1 -4 4 h-15 a3 3 0 0 1 -1 -5 l5 -3 z" fill="var(--dog)"/>';
-const FRONT='<path d="M18 92 h13 v34 a4 4 0 0 0 4 4 h5 a3 3 0 0 1 0 6 h-18 a4 4 0 0 1 -4 -4 z" fill="var(--dog-shade)"/><path d="M0 50 L28 50 Q50 52 56 72 L58 88 Q56 102 38 102 L0 100 Z" fill="var(--dog)"/><path d="M26 54 Q38 30 64 20 L82 30 Q62 48 56 74 Z" fill="var(--dog)"/><path d="M38 92 h14 v34 a4 4 0 0 0 4 4 h5 a3 3 0 0 1 0 6 h-19 a4 4 0 0 1 -4 -4 z" fill="var(--dog)"/><ellipse cx="84" cy="28" rx="22" ry="17" fill="var(--dog)"/><path d="M88 15 Q112 17 136 31 Q143 36 136 41 Q114 47 90 44 Z" fill="var(--dog)"/><circle cx="137" cy="35" r="5" fill="var(--nose)"/><path d="M110 42 Q119 45 127 42" fill="none" stroke="var(--dog-ink)" stroke-width="2" stroke-linecap="round"/><circle cx="96" cy="24" r="3.4" fill="var(--nose)"/><circle cx="97.2" cy="22.8" r="1.1" fill="#fff"/><path d="M74 16 Q60 20 62 44 Q66 58 77 51 Q83 36 81 21 Z" fill="var(--dog-shade)"/>';
-function drawFind(){
-  const la=+$('lat').value;$('latO').textContent=la+'°';
-  const v=$('peak').value;
-  if(!/^\d\d:\d\d/.test(v)){for(const i of ['lonT','lonF','err'])$(i).textContent='';$('errC').textContent='Enter a time to see your longitude.';$('ruler').innerHTML='';return}
-  const min=+v.slice(0,2)*60+ +v.slice(3,5), e=eot(S.day,min).total, T=gha(S.day,min), F=meanGHA(min);
-  $('lonT').textContent=lon(T);$('lonF').textContent=lon(F);
-  const nm=Math.round(Math.abs(e)*15*Math.cos(la*R));
-  $('err').textContent=nm?nm+' nautical mile'+(nm===1?'':'s')+' off':'Less than 1 nautical mile off';
-  $('errC').textContent=nm?'You would plot yourself too far '+(e>0?'east':'west')+'.':'The sun and the clock almost agree on this date.';
-  /* west is left; scale spans about 10 degrees */
-  const q=36,xt=200,xf=200+e/4*q;let h=`<path d="M10 48H390" stroke="var(--ink)" stroke-width="1.5"/>`;
-  for(let i=-5;i<=5;i++)h+=`<path d="M${200+i*q} 43V53" stroke="var(--soft)"/>`;
-  h+=`<path d="M${xt} 48H${xf}" stroke="var(--mark)" stroke-width="5"/>`;
-  h+=`<circle cx="${xt}" cy="48" r="8" fill="var(--ink)"/><circle cx="${xf}" cy="48" r="8" fill="var(--panel)" stroke="var(--mark)" stroke-width="3"/>`;
-  h+=`<text x="${xt}" y="28" text-anchor="middle" font-size="15">You are here</text><text x="${Math.max(84,Math.min(316,xf))}" y="78" text-anchor="middle" font-size="15">You think you are here</text>`;
-  h+=`<text x="10" y="28" font-size="14">West</text><text x="390" y="28" text-anchor="end" font-size="14">East</text>`;
-  /* The dog's stretchy middle is exactly as long as the mistake. */
-  const len=Math.abs(xf-xt)/.4, side=xf<xt?-1:1, mid=(xt+xf)/2;
-  h+=`<g transform="translate(${mid-12*side} 92) scale(${.4*side} .4) translate(${-len/2-90} 0)">${REAR}<rect x="89" y="50" width="${len+2}" height="50" fill="var(--dog)"/><g transform="translate(${90+len} 0)">${FRONT}</g></g>`;
-  $('ruler').innerHTML=h;
-}
-
-function drawTop(){
-  const e=eot(S.day,S.min).total,g=gha(S.day,S.min),raw=(S.min-720)/4;
-  $('gha').textContent=g.toFixed(1)+'°';
-  $('ghaCap').textContent='Greenwich hour angle of the sun, '+dayName(S.day)+', '+hm(S.min)+' UTC'+(S.live?' (now)':'');
-  $('r1').textContent=signed((S.min-720)/60,2)+' hours from noon UTC × 15';
-  $('v1').textContent=signed(raw,2)+'°';
-  $('r2').textContent='Equation of time, '+signed(e,1)+' min ÷ 4';
-  $('v2').textContent=signed(e/4,2)+'°';
-  $('v3').textContent=lon(g);
-  $('time').value=Math.floor(S.min);$('timeO').textContent=hm(S.min);
-  $('time').setAttribute('aria-valuetext',hm(S.min)+' UTC');
-  drawDial();
-}
-function all(){
-  document.querySelectorAll('.day').forEach(i=>{i.max=DAYS-1;i.value=S.day;i.setAttribute('aria-valuetext',dayName(S.day))});
-  document.querySelectorAll('.dayO').forEach(o=>o.textContent=dayName(S.day));
-  drawTop();drawChart();drawFind();
+  $('gha').textContent=lon(g);
+  $('ghaCap').textContent='The line the sun is standing on, '+dayName(S.day)+(S.live?', right now':'');
+  $('time').value=Math.floor(S.min);$('timeO').textContent=hm(S.min);$('time').setAttribute('aria-valuetext',hm(S.min));
 }
 function stop(){if(timer){clearInterval(timer);timer=null;$('play').textContent='Play one day'}}
-function setDay(d){stop();S.live=false;S.day=Math.max(0,Math.min(DAYS-1,d));all()}
+$('time').oninput=e=>{stop();S.live=false;S.min=+e.target.value;drawDial()};
+$('now').onclick=()=>{stop();S.live=true;setNow();drawDial()};
+$('play').onclick=()=>{if(timer){stop();return}S.live=false;let left=288;$('play').textContent='Pause';
+  timer=setInterval(()=>{S.min=(Math.floor(S.min)+5)%1440;drawDial();if(--left<=0)stop()},50)};
+setInterval(()=>{if(S.live){setNow();drawDial()}},10000);
 
-$('time').oninput=e=>{stop();S.live=false;S.min=+e.target.value;drawTop()};
+/* ---- 2. the noon sight ---- */
+const dec=sun(NOV3,PEAK).dec;
+const height=m=>Math.asin(Math.sin(LAT*R)*Math.sin(dec*R)+Math.cos(LAT*R)*Math.cos(dec*R)*Math.cos((m-PEAK)/4*R))/R;
+const skyX=m=>200+(m-PEAK)/120*165, skyY=m=>180-(height(m)-22)*10;
+function drawSky(){
+  let m=+$('watch').value; const near=Math.abs(m-PEAK)<=4; if(near)m=PEAK;
+  let d='';for(let i=870;i<=1110;i+=5)d+=(d?'L':'M')+skyX(i).toFixed(1)+' '+skyY(i).toFixed(1);
+  const x=skyX(m),y=skyY(m);
+  $('sky').innerHTML=`<rect width="400" height="180" rx="12" fill="var(--sea)"/><path d="${d}" fill="none" stroke="var(--ink-soft)" stroke-width="1.5" stroke-dasharray="3 5"/>
+    <path d="M${x} 180V${y}" stroke="var(--accent)" stroke-width="2.500"/><circle cx="${x}" cy="${y}" r="15" fill="var(--sun)" stroke="var(--ink)" stroke-width="${near?3:1.5}"/>
+    <path d="M0 180H400" stroke="var(--ink)" stroke-width="2"/><text x="4" y="203" font-size="15">East</text><text x="200" y="203" font-size="15" text-anchor="middle">Looking south</text><text x="396" y="203" font-size="15" text-anchor="end">West</text>`;
+  $('watchO').textContent=hm(m);$('watch').setAttribute('aria-valuetext',hm(m));
+  $('alt').textContent=height(m).toFixed(1)+'°';
+  $('sightMsg').textContent=near?'The top! 4.5 hours × 15':m<PEAK?'Still climbing':'Past the top';
+  $('sightLon').textContent=near?lon(meanGHA(PEAK)):'';
+}
+$('watch').oninput=drawSky;
+
+/* ---- 3. Marvin's mistake, and 5. the bezel ---- */
+function ruler(id,e,done){
+  const q=36,xt=200,xf=200+e/4*q,label=Math.abs(xf-xt)>.6; let h='<path d="M10 48H390" stroke="var(--ink)" stroke-width="1.5"/>';
+  for(let i=-5;i<=5;i++)h+=`<path d="M${200+i*q} 43V53" stroke="var(--ink-soft)"/>`;
+  h+=`<path d="M${xt} 48H${xf}" stroke="var(--accent)" stroke-width="5"/><circle cx="${xf}" cy="48" r="8" fill="var(--card)" stroke="var(--accent)" stroke-width="3"/><circle cx="${xt}" cy="48" r="${label?8:5}" fill="var(--ink)"/>`;
+  h+=`<text x="${xt}" y="28" text-anchor="middle" font-size="16">He is here</text>`;
+  if(label)h+=`<text x="${Math.max(78,Math.min(322,xf))}" y="79" text-anchor="middle" font-size="16">He thinks he is here</text>`;
+  h+='<text x="10" y="28" font-size="15">West</text><text x="390" y="28" text-anchor="end" font-size="15">East</text>';
+  const len=Math.abs(xf-xt)/.4+(done?60*(1-Math.min(1,Math.abs(xf-xt)/148)):0), side=xf<xt?-1:1, mid=(xt+xf)/2;
+  h+=`<g transform="translate(${mid-12*side} 98) scale(${.4*side} .4) translate(${-len/2-90} 0)">${marvin(len)}</g>`;
+  $(id).innerHTML=h;
+}
+const Y={day:NOV3};
+function drawFind(){
+  const la=+$('lat').value;$('latO').textContent=la+'°';
+  const min=+$('peak').value,e=sun(Y.day,min).total,nm=miles(e,la);
+  $('peakO').textContent=hm(min);$('peak').setAttribute('aria-valuetext',hm(min));
+  $('lonT').textContent=lon(gha(Y.day,min));$('lonF').textContent=lon(meanGHA(min));
+  $('err').textContent=nm?plural(nm):'Under 1 nautical mile';
+  $('errC').textContent=nm?'His guess is too far '+(e>0?'east':'west')+'.':'The sun and the clock agree on this date.';
+  ruler('ruler',e);
+}
+const E3=sun(NOV3,PEAK).total;
+function drawFix(){
+  const f=+$('bezel').value/100,left=E3*(1-f),nm=miles(left,LAT);
+  $('bezelO').textContent=ms(E3*f);$('bezel').setAttribute('aria-valuetext',ms(E3*f));
+  $('fixLon').textContent=lon(meanGHA(PEAK)+E3*f/4);
+  $('fixMsg').textContent=f===1?'Usual length restored':'Still off by';
+  $('fixErr').textContent=f===1?'0 miles':nm+' miles';
+  ruler('fix',left,true);
+}
+$('bezel').oninput=drawFix;
+
+/* ---- 4. the year ---- */
+let geo=null;
+function drawChart(){
+  const W=Math.max(270,$('year').clientWidth-parseFloat(getComputedStyle($('year')).paddingLeft)*2),H=Math.min(340,Math.max(250,W*.5)),l=34,r=8,t=12,b=28;
+  const x=d=>l+d/(DAYS-1)*(W-l-r),y=v=>t+(18-v)/36*(H-t-b);geo={W,l,r};let h='';
+  for(const v of [-15,-10,-5,0,5,10,15])h+=`<path d="M${l} ${y(v)}H${W-r}" stroke="var(--${v?'line':'ink-soft'})"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end" font-size="13">${v>0?'+':v<0?'−':''}${Math.abs(v)}</text>`;
+  for(let m=0;m<12;m+=W<520?2:1)h+=`<text x="${x(dayOf(m,1))}" y="${H-8}" font-size="13">${MON[m].slice(0,3)}</text>`;
+  h+=`<text x="${l+6}" y="${y(18)+10}" font-size="13">minutes, sun ahead</text><text x="${l+6}" y="${y(-18)-3}" font-size="13">sun behind</text>`;
+  const line=(k,c,w,dash)=>{let p='';for(let d=0;d<DAYS;d+=2)p+=(d?'L':'M')+x(d).toFixed(1)+' '+y(sun(d,720)[k]).toFixed(1);return `<path d="${p}" fill="none" stroke="var(--${c})" stroke-width="${w}" ${dash}/>`};
+  h+=line('orbit','orbit',2,'stroke-dasharray="7 4"')+line('tilt','tilt',2.2,'stroke-dasharray="1.5 4" stroke-linecap="round"')+line('total','accent',3.2,'');
+  const e=sun(Y.day,720).total;
+  h+=`<path d="M${x(Y.day)} ${t}V${H-b}" stroke="var(--ink)"/><circle cx="${x(Y.day)}" cy="${y(e)}" r="6.5" fill="var(--accent)" stroke="var(--card)" stroke-width="2"/>`;
+  $('chart').setAttribute('viewBox',`0 0 ${W} ${H}`);$('chart').innerHTML=h;
+  $('eotV').textContent=ms(e)+(Math.abs(e)<1/120?'':e>0?' ahead':' behind');
+  $('eotC').textContent='The sun compared with the clock on '+dayName(Y.day);
+}
+function setDay(d){
+  Y.day=Math.max(0,Math.min(DAYS-1,d));
+  document.querySelectorAll('.day').forEach(i=>{i.max=DAYS-1;i.value=Y.day;i.setAttribute('aria-valuetext',dayName(Y.day))});
+  document.querySelectorAll('.dayO').forEach(o=>o.textContent=dayName(Y.day));
+  drawChart();drawFind();
+}
 document.querySelectorAll('.day').forEach(i=>i.oninput=e=>setDay(+e.target.value));
-document.querySelectorAll('[data-md]').forEach(b=>b.onclick=()=>{const [m,d]=b.dataset.md.split('-').map(Number);setDay(dayOf(m,d))});
-$('now').onclick=()=>{stop();S.live=true;setNow();all()};
-$('play').onclick=()=>{
-  if(timer){stop();return}
-  S.live=false;let left=288;$('play').textContent='Pause';
-  timer=setInterval(()=>{S.min=(Math.floor(S.min)+5)%1440;drawTop();if(--left<=0)stop()},50);
-};
+$('marvinDay').onclick=()=>{$('peak').value=PEAK;$('lat').value=LAT;setDay(NOV3)};
+$('feb').onclick=()=>setDay(dayOf(1,11));
 $('peak').oninput=drawFind;$('lat').oninput=drawFind;
 let drag=false;const pick=e=>{const b=$('chart').getBoundingClientRect(),x=(e.clientX-b.left)/b.width*geo.W;setDay(Math.round((x-geo.l)/(geo.W-geo.l-geo.r)*(DAYS-1)))};
 $('chart').addEventListener('pointerdown',e=>{drag=true;pick(e)});
 $('chart').addEventListener('pointermove',e=>{if(drag)pick(e)});
 ['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>drag=false));
 addEventListener('resize',drawChart);
-setInterval(()=>{if(S.live){const d=S.day;setNow();d===S.day?drawTop():all()}},10000);
-setNow();all();
+
+setNow();drawDial();drawSky();setDay(NOV3);drawFix();
 })();
 </script>
 </body>

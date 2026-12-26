@@ -7,6 +7,7 @@ Plain HTML, CSS and JavaScript, with no build step and no dependencies.
 | File | What it is |
 |------|------------|
 | `index.html` | All the page content: sections, facts, famous dogs |
+| `hour-angle.html` | "Longitude" page: sun, sextant and watch demos, with its own script |
 | `styles.css` | Colors, layout, light/dark mode |
 | `script.js` | The stretchy dog, "Say hi", Doxie-meter, fact fetcher and quiz |
 | `assets/favicon.svg` | Browser tab icon |
